@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>For Laiba, With Love</title>
+
+<!-- ================================================
+     FONTS
+     Display serif for emotional headings, clean sans for body
+================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient canvas layer: stars / particles / hearts / butterflies, shared across pages -->
+<canvas id="fx-canvas"></canvas>
+
+<!-- Grain / vignette overlay for cinematic feel -->
+<div class="vignette"></div>
+
+<!-- Signature crest — the one recurring monogram mark, present on every page after the countdown -->
+<div class="crest" id="crest" aria-hidden="true" hidden>
+  <span class="crest-ring">
+    <span class="crest-letter">M</span>
+    <span class="crest-heart">&#10084;</span>
+    <span class="crest-letter">L</span>
+  </span>
+</div>
+
+<!-- Music toggle, always available once experience begins -->
+<button id="music-toggle" class="music-toggle" aria-label="Toggle music" hidden>
+  <span class="music-icon">🔇</span>
+</button>
+
+<!-- ================================================
+     PAGE 0 — SECRET COUNTDOWN
+================================================ -->
+<section class="page" id="page-0" data-page="0">
+  <div class="page-inner countdown-inner">
+    <p class="eyebrow reveal-up">for laiba</p>
+    <h1 class="script-line reveal-up delay-1">Something special is about to begin&hellip;</h1>
+    <div class="countdown-wrap reveal-up delay-2">
+      <div class="countdown-ring">
+        <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3d98f"/>
+              <stop offset="55%" stop-color="#e8547c"/>
+              <stop offset="100%" stop-color="#8b5ce0"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="100" cy="100" r="90"/>
+          <circle class="ring-progress" id="ring-progress" cx="100" cy="100" r="90"/>
+        </svg>
+        <span id="countdown-display" class="countdown-display">05:00</span>
+      </div>
+    </div>
+    <p class="heartbeat-line reveal-up delay-3">For Laiba <span class="heart-glyph">&#10084;</span></p>
+    <button id="skip-countdown" class="ghost-btn" hidden>Skip (test mode) &rarr;</button>
+  </div>
+</section>
+
+<!-- ================================================
+     PAGE 1 — THE QUEEN'S BIRTHDAY
+================================================ -->
+<section class="page" id="page-1" data-page="1">
+  <div class="page-inner">
+    <p class="crown-line stagger" data-order="1">&#128081; It&rsquo;s Queen Laiba&rsquo;s Birthday &#128081;</p>
+    <h1 class="hero-line stagger" data-order="2">Today isn&rsquo;t just another day&hellip;</h1>
+    <h2 class="hero-line-sub stagger" data-order="3">Today is the day the world got a little more beautiful.</h2>
+    <p class="ask-line stagger" data-order="4">Are you ready for your surprise?</p>
+    <div class="btn-row stagger" data-order="5">
+      <button class="btn-primary" id="btn-yes">Yes <span class="heart-glyph">&#10084;</span></button>
+      <button class="btn-ghost-run" id="btn-no">No &#128584;</button>
+    </div>
+    <p class="no-teaser" id="no-teaser" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ================================================
+     PAGE 2 — HEART EXPERIENCE
+================================================ -->
+<section class="page" id="page-2" data-page="2">
+  <div class="page-inner">
+    <div class="heart-stage reveal-up">
+      <svg class="big-heart" viewBox="0 0 200 180" aria-hidden="true">
+        <defs>
+          <radialGradient id="heartGradMain" cx="35%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#ffd9e6"/>
+            <stop offset="45%" stop-color="#ff6fa0"/>
+            <stop offset="100%" stop-color="#c23366"/>
+          </radialGradient>
+        </defs>
+        <path class="heart-path" d="M100,176 C97,174 62,150 38,124 C16,101 2,80 2,55 C2,26 24,4 52,4 C71,4 87,15 100,34 C113,15 129,4 148,4 C176,4 198,26 198,55 C198,80 184,101 162,124 C138,150 103,174 100,176 Z"/>
+      </svg>
+      <div class="heart-label">
+        <span class="heart-label-name">LAIBA</span>
+        <span class="heart-glyph big">&#10084;</span>
+      </div>
+    </div>
+    <p class="made-for-you reveal-up delay-1">Made especially for you.</p>
+    <p class="more-waiting reveal-up delay-2">There&rsquo;s so much more waiting for you&hellip;</p>
+    <button class="btn-primary reveal-up delay-3" id="btn-continue-2">Continue <span class="heart-glyph">&#10084;</span></button>
+  </div>
+</section>
+
+<!-- ================================================
+     PAGE 3 — PHOTO / MEMORY GALLERY
+================================================ -->
+<section class="page" id="page-3" data-page="3">
+  <div class="page-inner wide">
+    <p class="eyebrow reveal-up">a few of many</p>
+    <h1 class="section-title reveal-up delay-1">Beautiful Moments With My Queen <span class="crown-glyph">&#128081;</span></h1>
+
+    <div class="gallery reveal-up delay-2" id="gallery">
+      <!-- LAIBA PHOTO PLACEHOLDER 1 -->
+      <figure class="poloroid" data-index="0">
+        <div class="photo-placeholder">
+          <img src="assets/images/laiba-01.jpg" alt="A memory with Laiba" onerror="this.parentElement.classList.add('img-missing')">
+          <span class="missing-label">Add photo:<br>laiba-01.jpg</span>
+        </div>
+        <figcaption>Memory 01</figcaption>
+      </figure>
+      <!-- LAIBA PHOTO PLACEHOLDER 2 -->
+      <figure class="poloroid" data-index="1">
+        <div class="photo-placeholder">
+          <img src="assets/images/laiba-02.jpg" alt="A memory with Laiba" onerror="this.parentElement.classList.add('img-missing')">
+          <span class="missing-label">Add photo:<br>laiba-02.jpg</span>
+        </div>
+        <figcaption>Memory 02</figcaption>
+      </figure>
+      <!-- LAIBA PHOTO PLACEHOLDER 3 -->
+      <figure class="poloroid" data-index="2">
+        <div class="photo-placeholder">
+          <img src="assets/images/laiba-03.jpg" alt="A memory with Laiba" onerror="this.parentElement.classList.add('img-missing')">
+          <span class="missing-label">Add photo:<br>laiba-03.jpg</span>
+        </div>
+        <figcaption>Memory 03</figcaption>
+      </figure>
+      <!-- LAIBA PHOTO PLACEHOLDER 4 -->
+      <figure class="poloroid" data-index="3">
+        <div class="photo-placeholder">
+          <img src="assets/images/laiba-04.jpg" alt="A memory with Laiba" onerror="this.parentElement.classList.add('img-missing')">
+          <span class="missing-label">Add photo:<br>laiba-04.jpg</span>
+        </div>
+        <figcaption>Memory 04</figcaption>
+      </figure>
+      <!-- LAIBA PHOTO PLACEHOLDER 5 -->
+      <figure class="poloroid" data-index="4">
+        <div class="photo-placeholder">
+          <img src="assets/images/laiba-05.jpg" alt="A memory with Laiba" onerror="this.parentElement.classList.add('img-missing')">
+          <span class="missing-label">Add photo:<br>laiba-05.jpg</span>
+        </div>
+        <figcaption>Memory 05</figcaption>
+      </figure>
+      <!-- LAIBA PHOTO PLACEHOLDER 6 -->
+      <figure class="poloroid" data-index="5">
+        <div class="photo-placeholder">
+          <img src="assets/images/laiba-06.jpg" alt="A memory with Laiba" onerror="this.parentElement.classList.add('img-missing')">
+          <span class="missing-label">Add photo:<br>laiba-06.jpg</span>
+        </div>
+        <figcaption>Memory 06</figcaption>
+      </figure>
+    </div>
+
+    <div class="btn-row reveal-up delay-3">
+      <button class="btn-primary" id="btn-view-chat">View Our Chat <span aria-hidden="true">&#128172;</span></button>
+      <button class="btn-ghost-run" id="btn-next-3">Next &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="Memory, enlarged">
+  </div>
+</section>
+
+<!-- ================================================
+     PAGE 4 — OUR CHAT / MEMORIES
+================================================ -->
+<section class="page" id="page-4" data-page="4">
+  <div class="page-inner">
+    <h1 class="section-title reveal-up">Our Little World &#128172;&#10084;</h1>
+
+    <div class="chat-window reveal-up delay-1" id="chat-window">
+      <div class="chat-header">
+        <span class="chat-avatar">L</span>
+        <span class="chat-header-text">
+          <strong>Laiba</strong>
+          <em>a little world of our own</em>
+        </span>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <!-- Sample bubbles — replace text freely in script.js CHAT_MESSAGES -->
+      </div>
+    </div>
+
+    <!-- CHAT SCREENSHOT PLACEHOLDER -->
+    <div class="chat-shot-row reveal-up delay-2">
+      <div class="chat-shot">
+        <img src="assets/images/chat-01.jpg" alt="Chat memory screenshot" onerror="this.parentElement.classList.add('img-missing')">
+        <span class="missing-label">Add screenshot:<br>chat-01.jpg</span>
+      </div>
+      <div class="chat-shot">
+        <img src="assets/images/chat-02.jpg" alt="Chat memory screenshot" onerror="this.parentElement.classList.add('img-missing')">
+        <span class="missing-label">Add screenshot:<br>chat-02.jpg</span>
+      </div>
+    </div>
+
+    <p class="closing-line reveal-up delay-3">Some conversations are just messages&hellip;<br>Some become memories.</p>
+    <button class="btn-primary reveal-up delay-3" id="btn-continue-4">Continue <span class="heart-glyph">&#10084;</span></button>
+  </div>
+</section>
+
+<!-- ================================================
+     PAGE 5 — THE BIRTHDAY LETTER
+================================================ -->
+<section class="page" id="page-5" data-page="5">
+  <div class="page-inner">
+    <h1 class="section-title">For Laiba <span class="heart-glyph">&#10084;</span></h1>
+    <div class="letter" id="letter">
+      <div class="letter-ornament" aria-hidden="true"><span></span><i>&#10084;</i><span></span></div>
+      <p data-line="1" class="dropcap">Happy Birthday to the most special person in my world. <span class="heart-glyph">&#10084;</span></p>
+      <p data-line="2">Laiba, today is your day &mdash; a day worth celebrating, remembering, and filling with happiness.</p>
+      <p data-line="3">I hope this new year of your life brings you countless reasons to smile, beautiful memories, success, peace, and all the happiness you deserve.</p>
+      <p data-line="4">You are truly special, and today I just want you to know how important you are.</p>
+      <p data-line="5">Happy Birthday, my Queen. &#128081;&#10084;</p>
+      <p class="signature" data-line="6">&mdash; Muhammad Irfan</p>
+    </div>
+    <button class="btn-primary" id="btn-continue-5" hidden>Continue <span class="heart-glyph">&#10084;</span></button>
+  </div>
+</section>
+
+<!-- ================================================
+     PAGE 6 — GRAND FINALE
+================================================ -->
+<section class="page" id="page-6" data-page="6">
+  <div class="page-inner finale-inner">
+    <div class="finale-stage" id="finale-stage">
+      <svg class="finale-heart" id="finale-heart" viewBox="0 0 200 180" aria-hidden="true">
+        <path class="heart-path" d="M100,176 C97,174 62,150 38,124 C16,101 2,80 2,55 C2,26 24,4 52,4 C71,4 87,15 100,34 C113,15 129,4 148,4 C176,4 198,26 198,55 C198,80 184,101 162,124 C138,150 103,174 100,176 Z"/>
+      </svg>
+      <h2 class="finale-name" id="finale-name">LAIBA</h2>
+      <p class="finale-date" id="finale-date">28 AUGUST</p>
+      <h1 class="finale-headline" id="finale-headline">&#128081; HAPPY BIRTHDAY, QUEEN LAIBA &#128081;</h1>
+      <p class="finale-from" id="finale-from">With love,<br>Muhammad Irfan <span class="heart-glyph">&#10084;</span></p>
+    </div>
+
+    <div class="rating-block" id="rating-block" hidden>
+      <p class="rating-question">How did you like your surprise? <span class="heart-glyph">&#10084;</span></p>
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-loved">Absolutely Loved It <span class="heart-glyph">&#10084;</span></button>
+        <button class="btn-ghost-run" id="btn-smile">Made Me Smile &#129402;</button>
+      </div>
+      <p class="rating-response" id="rating-response" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     GLOBAL NAVIGATION (Back / Next contextual bar)
+================================================ -->
+<nav class="nav-bar" id="nav-bar" hidden>
+  <button class="nav-btn nav-back" id="nav-back">&larr; Back</button>
+  <div class="nav-progress" aria-hidden="true"><div class="nav-progress-fill" id="nav-progress-fill"></div></div>
+  <span class="nav-count" id="nav-count">1 / 7</span>
+</nav>
+
+<audio id="bg-music" loop preload="none"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
